@@ -64,7 +64,7 @@ source install/setup.bash
 	`ros2 launch arm_description display.launch.py`
 	 1. Add "Robot Model" and select "/robot_description" as topic
 	 2. In "Fixed Frame", select "base_link" as "Fixed Frame"
-	 3. Add "Marker" and select what's in the topic to show it on screen
+	 3. After `ros2 run arm_action_server arm_action_server`. Add "Marker" and select what's in the topic to show it on screen
 * Start Action Server
 	`ros2 run arm_action_server arm_action_server`
 * Start Client & send target pose
