@@ -1,57 +1,100 @@
-# ROS2 6轴机械臂 Action 控制系统
+#📌 Project Introduction
+This project is a **6-axis robotic arm control system developed based on ROS 2 Jazzy**.
+Currently completed core functions: forward/inverse kinematics solving, **RRT* optimal path planning,** PyBullet collision detection & obstacle avoidance, fifth-order polynomial trajectory smoothing, and ROS2 Action client-server communication architecture.
 
-> 🎓 机器人学作品集项目 | 基于 ROS2 Jazzy + PyKDL
+Simulation is implemented with **RViz visualization + PyBullet physics collision check**.
 
-## 📋 项目简介
-一个完整的 ROS2 机械臂运动控制项目，实现了：
-- ✅ **自定义 Action 接口** 进行位姿（位置+姿态）控制
-- ✅ **纯 PyKDL 手动构建运动学链**（无 URDF 解析器依赖）
-- ✅ **逆运动学求解 (IK)** + **关节空间轨迹插值**
-- ✅ **RViz 实时可视化**，6 关节全联动
-- ✅ **无节点冲突**，运动后永久保持位姿
+Note: Gazebo physical simulation integration is still under development and not included in the current v1.0.0 version.
 
-## 🛠️ 技术栈
-- **ROS2**: Jazzy Jalisco
-- **通信机制**: Action (ament_cmake 自定义接口)
-- **运动学**: PyKDL (Levenberg-Marquardt IK 算法)
-- **可视化**: RViz2 + robot_state_publisher
-- **开发语言**: Python 3.12
+#✅ Completed Core Features
+* Standard 6-DOF robotic arm URdf modeling & RViz visualization
+* Forward & Inverse Kinematics (IK) solver for end-effector pose
+* RRT* path planning algorithm for automatic obstacle avoidance
+* PyBullet real-time collision detection for the entire manipulator
+* 250-point smooth trajectory generation with fifth-order polynomial interpolation
+* ROS2 Action communication framework (Server + Client)
+* Custom action interface for target pose control (XYZ + RPY)
 
-## 🚀 快速开始
-- **一定要确保确保每一个bash窗口都调用了underlay**
-	调用方法：`source /opt/ros/jazzy/setup.bash`
+#💻 Environment Configuration
+| Software            | Version |
+| :------------       |:---------------|
+| OS                  | Ubuntu 24.04(Noble) |
+| ROS2                | Jazzy Jalisco |
+| Physics Engine      | PyBullet |
+| Visualization       | RViz2 |
+| Programming Language| Python 3.12 |
 
-### 1. 环境依赖
-- ROS2 Jazzy
+# Package Structure
+The workspace contains four independent functional packages with clear responsibilities:
+ros2_arm_action_ws/
+├── arm_description         # Robot URDF model + RViz launch files
+├── arm_action_interfaces   # Custom Action message definition
+├── arm_action_server       # Core algorithm node: IK + RRT* + collision + trajectory
+└── arm_action_client       # Send target XYZ/RPY pose to control the arm
+##Package Description
+* arm_description
+Store 6-axis arm URDF file, complete inertial & collision parameters, RViz display launch script.
+* arm_action_interfaces
+Custom action definition: receive end-effector (x,y,z,roll,pitch,yaw) goal, return execution status.
+* arm_action_server
+Core logic integration: IK inverse solving → RRT* obstacle-free path search → collision check → generate 250 smooth trajectory points.
+* arm_action_client
+Simple client node, manually publish target pose to trigger arm automatic movement.
 
-### 2. 构建项目
-在工作空间内
-	
-	
-	
-	colcon build --symlink-install
+#🔧 Installation & Build
+**1. Install Dependencies**
 
-### 3. 新建bash启动Rviz
+* bash
+```
+sudo apt update
+sudo apt install ros-jazzy-ros-base ros-jazzy-rviz2 -y
+pip3 install pybullet --break-system-packages
+```
 
-	source install/setup.bash
-	ros2 launch arm_description display.launch.py
-	
-### 4. 新建bash启动Server并配置Rviz
-`Server`启动后`Rviz`才会接收到 `joint_states`信息，并获取`tf`数据用于计算`robot_states`
-#### 在工作空间内
+**2. Compile Workspace**
 
-	source install/setup.bash
-	ros2 run arm_action_server arm_action_server
-#### 在Rviz内
-`Fixed_frame`选择`base_link`
-点击`Add`添加`RobotModel`，`RobotModel`添加后，在下拉菜单内，将`Description Topic`选择为`robot_description`
-完成选择后，应可以看到一六轴机械臂模型
-### 5. 新建bash启动client并发送请求
-#### 在工作空间内
+* bash
+```
+cd ~/ros2_arm_action_ws
+colcon build --symlink-install
+source install/setup.bash
+```
+#🚀 How to Run (Current Available Version)
+* Launch RViz visualization
+	`ros2 launch arm_description display.launch.py`
+	 1. Add "Robot Model" and select "/robot_description" as topic
+	 2. In "Fixed Frame", select "base_link" as "Fixed Frame"
+	 3. Add "Marker" and select what's in the topic to show it on screen
+* Start Action Server
+	`ros2 run arm_action_server arm_action_server`
+* Start Client & send target pose
+	`ros2 run arm_action_client arm_action_client`
 
-	source install/setup.bash
-	ros2 run arm_action_client arm_action_client <x> <y> <z> <roll> <pitch> <yaw>
-示例：
+Workflow automatically executed:
 
-	ros2 run arm_action_client arm_action_client 0.4 0.4 0.7 0.2 0.3 0.2
-运行后，如果指定坐标机械臂可以到达，逆解器会生成路径驱动机械臂到以指定位姿(roll pitch yaw)达指定位置(x y z)
+Target Pose Input → IK Solve Joint Angles → RRT* Obstacle-free Path Planning → PyBullet Collision Check → Generate 250 Smooth Trajectory Points → RViz Play Motion
+
+#🧠 Core Algorithm Principle
+* **Inverse Kinematics**
+Calculate all joint angles from end-effector Cartesian position and attitude.
+* **RRT* Path Planning**
+Optimal rapidly-exploring random tree algorithm, search safe & shortest joint space path avoiding obstacles.
+* **PyBullet Collision Detection**
+Load URDF in PyBullet, detect collision between links and obstacles in real time during path generation.
+* **Trajectory Smoothing**
+Use fifth-order polynomial interpolation to generate 250 trajectory points, control motion interval 0.01s to ensure smooth and stable movement.
+
+#📋 Version Info
+* Current Version: **v1.0.0**
+* Content: Complete IK + RRT* + obstacle avoidance + smooth trajectory + RViz visualization
+* To be updated: Gazebo Harmonic physical simulation integration (next iteration)
+
+#⚠️ Notes
+* All joint limits are preset in URDF; do not send unreachable target poses.
+* PyBullet collision warnings are normal during node startup; no impact on operation.
+* Always source the workspace after compilation: source install/setup.bash
+* Gazebo function is temporarily reserved for subsequent updates, not available in this version.
+
+#📄 License
+Open source under **MIT License**, free for learning and secondary development.
+

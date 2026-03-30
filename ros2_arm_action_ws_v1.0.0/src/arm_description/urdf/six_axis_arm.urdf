@@ -1,0 +1,156 @@
+<?xml version="1.0"?>
+<robot name="six_axis_arm">
+  
+  <material name="gray"><color rgba="0.5 0.5 0.5 1"/></material>
+  <material name="blue"><color rgba="0 0 1 1"/></material>
+  <material name="green"><color rgba="0 1 0 1"/></material>
+  <material name="red"><color rgba="1 0 0 1"/></material>
+
+  <!-- 1. 基座连杆（link0） -->
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.2 0.2 0.1"/></geometry>
+      <material name="gray"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="0.2 0.2 0.1"/></geometry>
+    </collision>
+  </link>
+
+  <!-- 2. 关节1（连接base_link和link1，绕Z轴旋转） -->
+  <joint name="joint1" type="revolute">
+    <parent link="base_link"/>
+    <child link="link1"/>
+    <origin xyz="0 0 0.1" rpy="0 0 0"/>  <!-- 关节位置 -->
+    <axis xyz="0 0 1"/>  <!-- 旋转轴（Z轴） -->
+    <limit effort="100" velocity="1.0" lower="-100" upper="100"/>  <!-- 关节限位 -->
+  </joint>
+
+  <!-- 3. 连杆1（link1） -->
+  <link name="link1">
+    <visual>
+      <geometry><cylinder length="0.3" radius="0.05"/></geometry>
+      <material name="blue"><color rgba="0 0 1 1"/></material>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>  <!-- 几何中心偏移 -->
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.3" radius="0.05"/></geometry>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- 4. 关节2（连接link1和link2，绕Y轴旋转） -->
+  <joint name="joint2" type="revolute">
+    <parent link="link1"/>
+    <child link="link2"/>
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>  <!-- 旋转轴（Y轴） -->
+    <limit effort="100" velocity="1.0" lower="-100" upper="100"/>
+  </joint>
+
+  <!-- 5. 连杆2（link2） -->
+  <link name="link2">
+    <visual>
+      <geometry><cylinder length="0.3" radius="0.05"/></geometry>
+      <material name="blue"/>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.3" radius="0.05"/></geometry>
+      <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- 6. 关节3（连接link2和link3，绕Y轴旋转） -->
+  <joint name="joint3" type="revolute">
+    <parent link="link2"/>
+    <child link="link3"/>
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="1" lower="-100" upper="100"/>
+  </joint>
+
+  <!-- 7. 连杆3（link3） -->
+  <link name="link3">
+    <visual>
+      <geometry><cylinder length="0.25" radius="0.04"/></geometry>
+      <material name="green"/>
+      <origin xyz="0 0 0.125" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.25" radius="0.04"/></geometry>
+      <origin xyz="0 0 0.125" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- 8. 关节4（连接link3和link4，绕Z轴旋转） -->
+  <joint name="joint4" type="revolute">
+    <parent link="link3"/>
+    <child link="link4"/>
+    <origin xyz="0 0 0.25" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="100" velocity="1" lower="-100" upper="100"/>
+  </joint>
+
+  <!-- 9. 连杆4（link4） -->
+  <link name="link4">
+    <visual>
+      <geometry><cylinder length="0.2" radius="0.04"/></geometry>
+      <material name="green"/>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.2" radius="0.04"/></geometry>
+      <origin xyz="0 0 0.1" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- 10. 关节5（连接link4和link5，绕Y轴旋转） -->
+  <joint name="joint5" type="revolute">
+    <parent link="link4"/>
+    <child link="link5"/>
+    <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="100" velocity="1" lower="-100" upper="100"/>
+  </joint>
+
+  <!-- 11. 连杆5（link5） -->
+  <link name="link5">
+    <visual>
+      <geometry><cylinder length="0.15" radius="0.03"/></geometry>
+      <material name="red"/>
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><cylinder length="0.15" radius="0.03"/></geometry>
+      <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- 12. 关节6（连接link5和末端执行器link6） -->
+  <joint name="joint6" type="revolute">
+    <parent link="link5"/>
+    <child link="link6"/>
+    <origin xyz="0 0 0.15" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="100" velocity="1" lower="-100" upper="100"/>
+  </joint>
+
+  <!-- 13. 末端执行器（link6） -->
+  <link name="link6">
+    <visual>
+      <geometry><box size="0.1 0.05 0.05"/></geometry>
+      <material name="red"><color rgba="1 0 0 1"/></material>
+      <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    </visual>
+    <collision>
+      <geometry><box size="0.1 0.05 0.05"/></geometry>
+      <origin xyz="0.05 0 0" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <!-- 定义末端执行器（方便MoveIt识别） -->
+  <gazebo reference="link6">
+    <material>Gazebo/Red</material>
+  </gazebo>
+</robot>

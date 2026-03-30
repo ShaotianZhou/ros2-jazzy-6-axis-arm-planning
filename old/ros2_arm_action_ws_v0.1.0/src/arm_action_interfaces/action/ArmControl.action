@@ -1,0 +1,14 @@
+# Goal: 目标末端笛卡尔坐标
+float64 x
+float64 y
+float64 z
+float64 roll
+float64 pitch
+float64 yaw
+---
+# Result: 执行结果
+bool success
+string message
+---
+# Feedback: 当前关节角度反馈
+float64[] joint_positions
