@@ -4,6 +4,8 @@ Currently completed core functions: forward/inverse kinematics solving, **RRT* o
 
 Simulation is implemented with **RViz visualization + PyBullet physics collision check**.
 
+Video contains a regular repository usage with 2 successful motion plan and a failed one with error report
+
 Note: Gazebo physical simulation integration is still under development and not included in the current v1.0.0 version.
 
 #✅ Completed Core Features
@@ -95,6 +97,8 @@ Use fifth-order polynomial interpolation to generate 250 trajectory points, cont
 * PyBullet collision warnings are normal during node startup; no impact on operation.
 * Always source the workspace after compilation: source install/setup.bash
 * Gazebo function is temporarily reserved for subsequent updates, not available in this version.
+* RRT* Motion Plan Algorithm is evaluated by a 100 sample random obstacle position test, with result as 80% success rate and less than 2ms motion plan time
+
 
 #📄 License
 Open source under **MIT License**, free for learning and secondary development.
