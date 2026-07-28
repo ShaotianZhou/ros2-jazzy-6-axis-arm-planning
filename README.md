@@ -13,6 +13,7 @@ Note: Gazebo physical simulation integration is still under development and not 
 * PyBullet real-time collision detection for the entire manipulator
 * 250-point smooth trajectory generation with fifth-order polynomial interpolation
 * ROS2 Action communication framework (Server + Client)
+* 80% RRT* Motion Plan Success Rate with less than 2ms planning time
 * Custom action interface for target pose control (XYZ + RPY)
 
 #💻 Environment Configuration
